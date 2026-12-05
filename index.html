@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huddle on the web: public Worlds (concept)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Unsolicited concept by Dhruv Paleja: what Huddle's web version could look like if every World had a public, indexable page.">
+<style>
+:root{--ink:#0b0b0b;--ink2:#383838;--muted:#555;--line:#e7e7e7;--soft:#f2f2f2;--o:#fd6a00;--y:#ffcd00;--grad:linear-gradient(90deg,#fd6a00,#ffcd00);--r:20px;
+--sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sys);line-height:1.55;font-size:16px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{padding:64px 0 36px}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:6px 14px;background:var(--soft);color:var(--ink2)}
+h1{font-weight:900;font-size:clamp(38px,6.4vw,76px);line-height:1;letter-spacing:-.045em;margin:18px 0 16px}
+h2{font-weight:900;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.035em;line-height:1.05;margin:0 0 12px}
+h3{font-weight:800;font-size:19px;letter-spacing:-.01em;margin:0 0 6px}
+.lead{font-size:19px;color:var(--muted);max-width:720px;margin:0}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:28px}
+.stat{border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.stat b{display:block;font-weight:900;font-size:44px;letter-spacing:-.04em;line-height:1}
+.stat span{font-size:14px;color:var(--muted)}
+/* the prototype frame: Huddle's own dark UI */
+.frame{background:#0b0b0b;border-radius:28px;padding:14px;margin-top:22px;box-shadow:0 30px 80px -30px rgba(253,106,0,.45)}
+.bar{display:flex;gap:6px;align-items:center;padding:6px 8px 12px;color:#9a9a9a;font-size:12.5px}
+.bar i{width:10px;height:10px;border-radius:50%;background:#2a2a2a;display:inline-block}
+.url{margin-left:10px;background:#161616;border-radius:999px;padding:5px 14px;color:#cfcfcf}
+.world{background:#121212;border-radius:20px;color:#f2f2f2;overflow:hidden}
+.cover{height:150px;background:radial-gradient(120% 140% at 15% 0%,rgba(253,106,0,.55),transparent 55%),radial-gradient(120% 120% at 100% 100%,rgba(255,205,0,.35),transparent 50%),#1a1a1a}
+.whead{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;padding:0 24px;margin-top:-38px}
+.wicon{width:84px;height:84px;border-radius:24px;background:var(--grad);display:grid;place-items:center;font-weight:900;font-size:34px;color:#0b0b0b;border:4px solid #121212}
+.wtitle{flex:1;min-width:220px}
+.wtitle h4{margin:0;font-size:30px;font-weight:900;letter-spacing:-.03em}
+.wtitle p{margin:2px 0 0;color:#a8a8a8;font-size:14px}
+.cta{background:var(--grad);color:#0b0b0b;font-weight:800;border-radius:999px;padding:11px 20px;text-decoration:none;font-size:15px;white-space:nowrap}
+.tabs{display:flex;gap:18px;padding:18px 24px 0;font-weight:700;font-size:14px;color:#8a8a8a;border-bottom:1px solid #242424}
+.tabs span{padding-bottom:12px}.tabs .on{color:#fff;border-bottom:2px solid var(--o)}
+.feed{display:grid;grid-template-columns:2fr 1fr;gap:16px;padding:18px 24px 24px}
+.post{background:#181818;border:1px solid #232323;border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.who{display:flex;gap:10px;align-items:center;font-size:13.5px;color:#bdbdbd}
+.av{width:30px;height:30px;border-radius:50%;background:#2c2c2c;display:grid;place-items:center;font-weight:800;color:var(--y);font-size:12px}
+.post p{margin:8px 0 8px;color:#ececec;font-size:15px}
+.meta{font-size:12.5px;color:#8a8a8a;display:flex;gap:14px}
+.side{background:#181818;border:1px solid #232323;border-radius:16px;padding:14px 16px;font-size:14px;color:#cfcfcf;align-self:start}
+.side h5{margin:0 0 8px;font-size:13px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.08em}
+.ev{border-top:1px solid #262626;padding:9px 0}
+.ev b{color:#fff;display:block}
+.lock{margin-top:10px;font-size:13px;color:#a8a8a8;background:#1d1d1d;border-radius:12px;padding:10px 12px}
+.sample{display:inline-block;font-size:11px;font-weight:800;color:#0b0b0b;background:var(--y);border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+@media (max-width:760px){.feed{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card p{margin:0;color:var(--ink2);font-size:15px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--soft);border-radius:6px;padding:1px 6px}
+pre{background:#0b0b0b;color:#e8e8e8;border-radius:16px;padding:18px;overflow:auto;font-size:12.5px;line-height:1.55}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--grad);font-weight:900;font-size:14px;margin-bottom:10px}
+footer{padding:40px 0 64px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="pill">A concept for Huddle · 5 Dec 2026</span>
+  <h1>100,000 fandoms in the app.<br><span class="g">15 pages on the web.</span></h1>
+  <p class="lead">Worlds shipped on 21 October with a public feed for every fandom. Right now none of that can be found from Google or an AI answer, because it only lives inside the app. The web version you announced with the seed round can change that. Here is a working sketch of what one public World page could look like.</p>
+  <div class="stats">
+    <div class="stat"><b class="g">100,000+</b><span>fandom communities, per huddle.so</span></div>
+    <div class="stat"><b>15</b><span>URLs in huddle.so/sitemap.xml (home, 9 blog posts, 4 legal pages, contact)</span></div>
+    <div class="stat"><b>0</b><span>public pages for a World, a post or a profile</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>Prototype: a public World page</h2>
+  <p class="lead">In Huddle’s own dark UI and orange-to-yellow gradient. Anyone can read the World from a search result; posting, chat and Live open the app.</p>
+  <div class="frame" role="img" aria-label="Prototype of a public Huddle World page">
+    <div class="bar"><i></i><i></i><i></i><span class="url">huddle.so/w/one-piece</span></div>
+    <div class="world">
+      <div class="cover"></div>
+      <div class="whead">
+        <div class="wicon">OP</div>
+        <div class="wtitle"><h4>One Piece <span class="sample">SAMPLE</span></h4><p>World · fan art, theories and every new chapter</p></div>
+        <a class="cta" href="#open">Join on Huddle</a>
+      </div>
+      <div class="tabs"><span class="on">Feed</span><span>Fan art</span><span>Theories</span><span>Events</span></div>
+      <div class="feed">
+        <div>
+          <div class="post"><div class="who"><span class="av">S</span>sample_user · 2h</div><p>New chapter theory thread. Drop yours below, spoilers tagged please.</p><div class="meta"><span>128 replies</span><span>Theories</span></div></div>
+          <div class="post"><div class="who"><span class="av">K</span>sample_artist · 5h</div><p>Finished my fan art for the World’s weekly prompt. 9 images, thanks to the new attachment limit.</p><div class="meta"><span>342 likes</span><span>Fan art</span></div></div>
+          <div class="post"><div class="who"><span class="av">R</span>sample_owner · 1d</div><p>Watch party this Sunday in Live. RSVP in the Events tab.</p><div class="meta"><span>Event</span></div></div>
+          <div class="lock">Read-only on the web. Replies, chat, streaks and Live open in the app (iOS and Android), so the web version feeds installs instead of competing with them.</div>
+        </div>
+        <aside class="side">
+          <h5>Upcoming</h5>
+          <div class="ev"><b>Sunday watch party</b>Hosted by the World owner</div>
+          <div class="ev"><b>Weekly fan-art prompt</b>Opens Monday</div>
+          <h5 style="margin-top:14px">Related Worlds</h5>
+          <div class="ev">Jujutsu Kaisen · Demon Slayer · Naruto</div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--muted)">All posts above are placeholders I wrote. No real users or content.</p>
+</section>
+
+<section>
+  <h2>How it would be built</h2>
+  <div class="grid">
+    <div class="card"><span class="num">1</span><h3>One route per World</h3><p><code>/w/[slug]</code>, rendered on the server and cached (Next.js ISR), with a title like “One Piece fan community · Huddle”. Each World’s top posts become indexable text.</p></div>
+    <div class="card"><span class="num">2</span><h3>Structured data</h3><p><code>DiscussionForumPosting</code> for posts and <code>Event</code> for World events, which is what Google uses for its “Discussions and forums” results.</p></div>
+    <div class="card"><span class="num">3</span><h3>Owner controls</h3><p>World owners choose public or private. Private Worlds and mutuals-only posts never render on the web, which keeps the Journals and mutuals promise intact.</p></div>
+    <div class="card"><span class="num">4</span><h3>Share cards that sell the app</h3><p>An auto-generated OG image per World (name, member count, gradient), so every link pasted into Discord or X becomes an ad for Huddle.</p></div>
+  </div>
+<pre>// app/w/[slug]/page.tsx (sketch)
+export const revalidate = 600;
+export async function generateMetadata({ params }) {
+  const w = await getWorld(params.slug);           // public Worlds only
+  return { title: `${w.name} fan community · Huddle`,
+           description: w.tagline,
+           openGraph: { images: [`/og/w/${w.slug}`] },
+           alternates: { canonical: `https://huddle.so/w/${w.slug}` } };
+}</pre>
+</section>
+
+<section>
+  <h2>Three fixes on huddle.so today</h2>
+  <div class="grid">
+    <div class="card"><h3>@huddleapp is someone else</h3><p>Your Organization schema (<code>sameAs</code>) and <code>twitter:site</code> point to x.com/huddleapp. That account belongs to a different Huddle in San Francisco (huddle.io, joined 2009), so search engines and X cards may attach you to it.</p></div>
+    <div class="card"><h3>No llms.txt</h3><p><code>huddle.so/llms.txt</code> returns 404. A short one (what Huddle is, Worlds, the fandoms, app links) gives ChatGPT and Perplexity something to quote when people ask for “apps to find anime friends”.</p></div>
+    <div class="card"><h3>The wiki isn’t in the sitemap</h3><p>wiki.huddle.so exists but isn’t listed or linked from the sitemap, so crawlers only find it through the nav.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Who made this</h2>
+  <p class="lead" style="font-size:17px">I’m Dhruv Paleja, a developer in India. I build with coding agents the way you described building huddle.so: Soul Yatri (soulyatri.com) runs on a NestJS API with 157 Prisma models, the WhatsApp Business API, crons and an MCP server. 5 years of development, 2 years each of SEO and video editing. Remote, and I can start immediately.</p>
+  <p><a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a> · <a href="https://github.com/dhruvpaleja">github.com/dhruvpaleja</a></p>
+</section>
+
+<footer>Unsolicited concept by Dhruv Paleja, not affiliated with Huddle. Fandom names are trademarks of their owners and are used only as examples. Facts are from huddle.so as of 5 Dec 2026.</footer>
+</div>
+</body>
+</html>
